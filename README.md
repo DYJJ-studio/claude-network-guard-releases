@@ -9,9 +9,11 @@
 
 ## 下载 macOS 版
 
-**[1.3.0 · build 84](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/tag/v1.3.0-build84)**　适用于 macOS 13 及以上版本
+**[1.4.0 · build 91](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/tag/v1.4.0-build91)**　适用于 macOS 13 及以上版本
 
-[下载 Apple 芯片版（M 系列）](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/download/v1.3.0-build84/ClaudeNetworkGuard-1.3.0-build84-AppleSilicon.pkg)　·　[下载 Intel 版](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/download/v1.3.0-build84/ClaudeNetworkGuard-1.3.0-build84-Intel.pkg)　·　[更新简要](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/tag/v1.3.0-build84#更新简要)　·　[SHA-256 校验表](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/download/v1.3.0-build84/SHA256SUMS.txt)
+[下载 Apple 芯片版（M 系列）](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/download/v1.4.0-build91/ClaudeNetworkGuard-1.4.0-build91-AppleSilicon.dmg)　·　[下载 Intel 版](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/download/v1.4.0-build91/ClaudeNetworkGuard-1.4.0-build91-Intel.dmg)　·　[更新简要](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/tag/v1.4.0-build91#更新简要)　·　[SHA-256 校验表](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/download/v1.4.0-build91/SHA256SUMS.txt)
+
+[使用提示与实测范围](https://github.com/DYJJ-studio/claude-network-guard-releases/releases/tag/v1.4.0-build91#使用提示)
 
 ## 从改代码到操作界面，在同一台 Mac 上完成
 
@@ -31,10 +33,16 @@
 
 ## 第一次使用
 
-1. 在苹果菜单的「关于本机」查看芯片，下载对应的安装包并核对摘要。本版没有 Apple 发行签名和公证，macOS 可能提示无法验证开发者。
+1. 在苹果菜单的「关于本机」查看芯片，下载对应的 DMG 并核对 SHA-256。打开镜像，将左边的「Claude网络门控」拖到右边的「应用程序」。推出镜像，打开刚安装的应用。
 2. 将官方 Claude Desktop 放在「应用程序」里。打开门控，按设置向导导入订阅或配置文件。只有一个节点时直接选它，需要中转时先选出口 B，再选前置 A。
 3. 点「验证并应用」，确认主页显示的实际出口 IP。从门控启动 Claude Desktop。需要独立浏览器时，点「专用 Chrome」。
-4. 在 Claude 中开启 Computer Use，按需授权应用。需要接入额外的本地端口或 SSH 服务器时，在门控的「开发设置」里按项目添加规则。
+4. 在 Claude 中开启 Computer Use，按需授权应用。需要接入额外的本地端口或 SSH 服务器时，在门控的「设置 → 开发设置」里按项目添加规则。
+
+### 首次打开时的系统提示
+
+门控使用项目自己的长期签名，没有 Apple 开发者签名或公证。若 macOS 提示无法验证开发者，先确认下载来源和文件摘要。你确认信任后，可以按 [Apple 的说明](https://support.apple.com/zh-cn/102445)在「系统设置 → 隐私与安全性」中单独确认打开此应用。如果提示文件损坏、包含恶意软件或受组织限制，请停止安装。
+
+完全磁盘访问和辅助功能是分开的系统授权。只有在使用对应功能、了解权限用途时才开启。首次迁移后请核对这两项的实际状态。
 
 ### 已有代理客户端，怎样用它接入固定出口
 
@@ -46,8 +54,10 @@
 
 ### 升级
 
-在应用菜单选择「检查门控更新…」查看新版和更新简要。build 84 遇到未签名的安装包时，请从[正式发布页](https://github.com/DYJJ-studio/claude-network-guard-releases/releases)手动下载。升级前保存工作，正常退出门控，保留旧版应用和配置。已安装 1.3.0 build 84 无需重复安装。
+- **从 1.3.0 或更早版本升级**　保存当前工作，正常退出门控并保留旧应用。旧版本无法读取新版更新清单，请从上方链接下载对应的 DMG，手动升级一次。若你此前用自己的长期证书构建，请继续沿用该证书。
+- **从 1.4.0 起**　在应用菜单里选「检查门控更新…」。有新版时可点「立刻更新」，也可以勾选自动下载，让门控在工作结束、正常退出后安装。无需自己解压 ZIP。关闭主窗口不会退出门控。主页上的「检查 Desktop 更新」只用于 Claude Desktop。
+- **使用专用浏览器**　可以继续使用 Chrome 稳定版的独立资料。若想把日常和专用浏览器的 Dock 图标分开，可在门控里选择官方 Chrome Beta。它需要另行下载安装。
 
 此仓库提供 Claude Network Guard 的正式安装包和平台更新清单。macOS 客户端通过 `macos-stable` 检查更新。
 
-© 2026 DYJJ Studio
+© 2026–2027 DYJJ Studio
